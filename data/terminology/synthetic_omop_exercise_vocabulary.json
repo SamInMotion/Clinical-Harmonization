@@ -1,0 +1,33 @@
+{
+  "concepts": [
+    {"concept_id": 900000001, "concept_name": "synthetic drug alpha", "domain_id": "Drug", "vocabulary_id": "Synthetic"},
+    {"concept_id": 900000002, "concept_name": "synthetic drug beta", "domain_id": "Drug", "vocabulary_id": "Synthetic"},
+    {"concept_id": 900000003, "concept_name": "synthetic drug gamma", "domain_id": "Drug", "vocabulary_id": "Synthetic"},
+    {"concept_id": 900000004, "concept_name": "synthetic drug delta", "domain_id": "Drug", "vocabulary_id": "Synthetic"},
+    {"concept_id": 900000005, "concept_name": "synthetic drug epsilon", "domain_id": "Drug", "vocabulary_id": "Synthetic"},
+    {"concept_id": 900000006, "concept_name": "synthetic drug zeta", "domain_id": "Drug", "vocabulary_id": "Synthetic"},
+    {"concept_id": 900000007, "concept_name": "synthetic drug eta", "domain_id": "Drug", "vocabulary_id": "Synthetic"},
+    {"concept_id": 900000008, "concept_name": "synthetic drug theta", "domain_id": "Drug", "vocabulary_id": "Synthetic"},
+    {"concept_id": 900000009, "concept_name": "synthetic drug iota", "domain_id": "Drug", "vocabulary_id": "Synthetic"},
+    {"concept_id": 900000010, "concept_name": "synthetic drug kappa", "domain_id": "Drug", "vocabulary_id": "Synthetic"},
+    {"concept_id": 900000011, "concept_name": "synthetic drug lambda", "domain_id": "Drug", "vocabulary_id": "Synthetic"},
+    {"concept_id": 900000012, "concept_name": "synthetic drug mu", "domain_id": "Drug", "vocabulary_id": "Synthetic"},
+    {"concept_id": 900000013, "concept_name": "synthetic drug nu", "domain_id": "Drug", "vocabulary_id": "Synthetic"},
+    {"concept_id": 900000014, "concept_name": "synthetic drug xi", "domain_id": "Drug", "vocabulary_id": "Synthetic"},
+    {"concept_id": 900000015, "concept_name": "synthetic drug omicron", "domain_id": "Drug", "vocabulary_id": "Synthetic"},
+    {"concept_id": 900000016, "concept_name": "synthetic drug pi", "domain_id": "Drug", "vocabulary_id": "Synthetic"},
+    {"concept_id": 900000017, "concept_name": "synthetic drug rho", "domain_id": "Drug", "vocabulary_id": "Synthetic"},
+    {"concept_id": 900000018, "concept_name": "synthetic condition alpha", "domain_id": "Condition", "vocabulary_id": "Synthetic"},
+    {"concept_id": 900000019, "concept_name": "synthetic condition beta", "domain_id": "Condition", "vocabulary_id": "Synthetic"},
+    {"concept_id": 900000020, "concept_name": "synthetic condition gamma", "domain_id": "Condition", "vocabulary_id": "Synthetic"},
+    {"concept_id": 900000021, "concept_name": "synthetic condition delta", "domain_id": "Condition", "vocabulary_id": "Synthetic"},
+    {"concept_id": 900000022, "concept_name": "synthetic condition epsilon", "domain_id": "Condition", "vocabulary_id": "Synthetic"},
+    {"concept_id": 900000023, "concept_name": "synthetic condition zeta", "domain_id": "Condition", "vocabulary_id": "Synthetic"},
+    {"concept_id": 900000024, "concept_name": "synthetic condition eta", "domain_id": "Condition", "vocabulary_id": "Synthetic"},
+    {"concept_id": 900000025, "concept_name": "synthetic condition theta", "domain_id": "Condition", "vocabulary_id": "Synthetic"},
+    {"concept_id": 900000026, "concept_name": "synthetic condition iota", "domain_id": "Condition", "vocabulary_id": "Synthetic"},
+    {"concept_id": 900000027, "concept_name": "synthetic condition kappa", "domain_id": "Condition", "vocabulary_id": "Synthetic"},
+    {"concept_id": 900000028, "concept_name": "synthetic condition lambda", "domain_id": "Condition", "vocabulary_id": "Synthetic"},
+    {"concept_id": 900000029, "concept_name": "synthetic observation alpha", "domain_id": "Observation", "vocabulary_id": "Synthetic"}
+  ]
+}
