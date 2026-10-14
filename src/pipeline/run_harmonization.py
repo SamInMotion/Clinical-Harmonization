@@ -334,7 +334,8 @@ def main():
     unmapped_reasons = Counter(
         record["mapping_method"] for record in unmapped
     )
-
+    # Mapping rate: mapped occurrences divided by all extracted occurrences.
+    # This is not vocabulary coverage, extraction accuracy, or end-to-end correctness.
     coverage = len(mapped) / len(records) if records else 0.0
 
     summary = {
@@ -349,7 +350,7 @@ def main():
         "extracted_occurrences": len(records),
         "mapped_occurrences": len(mapped),
         "unmapped_occurrences": len(unmapped),
-        "vocabulary_coverage": coverage,
+        "mapping_rate_over_extracted_occurrences": coverage,
         "documents_with_extractions": len(document_counts),
         "destination_table_counts": dict(destination_counts),
         "unmapped_reason_counts": dict(unmapped_reasons),
@@ -372,7 +373,7 @@ def main():
     print(f"Extracted occurrences: {len(records)}")
     print(f"Mapped: {len(mapped)}")
     print(f"Unmapped: {len(unmapped)}")
-    print(f"Vocabulary coverage: {coverage:.1%}")
+    print(f"Mapping rate over extracted occurrences: {coverage:.1%}")
     print(f"Destination tables: {dict(destination_counts)}")
     print(f"Unmapped reasons: {dict(unmapped_reasons)}")
     print(f"Outputs written to: {output_dir}")
