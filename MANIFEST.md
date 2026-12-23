@@ -78,7 +78,7 @@ Earlier E01–E06 entries and historical results remain provenance. They are not
 | S07 | `src/ner/evaluate_pubmedbert_exp007.py` | Evaluate PubMedBERT checkpoint | Complete for epoch-3 checkpoint |
 | S08 | `src/ner/analyze_false_negatives.py` | Analyze extractor false negatives | Complete |
 | S09 | `src/ner/analyze_partial_overlaps.py` | Analyze partial span overlaps | Complete |
-| S10 | `src/pipeline/run_pipeline.py` | End-to-end EXP-010 extraction, harmonization, and routing | Complete |
+| S10 | `src/pipeline/run_harmonization.py` | End-to-end EXP-010 extraction, harmonization, and routing | Complete |
 | S11 | `src/pipeline/build_dashboard.py` | Static HTML dashboard from harmonized records | Complete |
 | S12 | `src/evaluation/evaluate_mapping_quality.py` | EXP-011 mapping-quality evaluation | Complete |
 | S13 | `src/evaluation/diagnose_unsupported_mappings.py` | Diagnose unsupported mappings | Complete |
@@ -337,7 +337,7 @@ Gold-supported means that the mapped record matches a gold entity’s document-l
 
 **Status:** Historical baseline; retained as provenance  
 **Date:** 2026-10-10  
-**Gold denominator:** 9,965 location-level gold spans  
+**Gold denominator:** 9,956 unique location-level gold spans (9,965 location records before removing 9 duplicate records; corrected 2026-12-23, the metrics below match 9,956)  
 **Predicted entities:** 7,038  
 
 | Metric | Value |

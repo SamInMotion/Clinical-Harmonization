@@ -248,7 +248,7 @@ The hybrid is **not promoted** to the production pipeline. EXP-014B must analyze
 - **Recall:** 0.5642
 - **Status:** Historical baseline; retained as provenance
 - **Date:** 2026-10-10
-- **Gold denominator:** 9,965 location-level gold spans
+- **Gold denominator:** 9,956 unique location-level gold spans (9,965 location records before removing 9 duplicate records; corrected 2026-12-23)
 - **Predicted entities:** 7,038
 - **Evidence:** `output/evaluation/evaluate_ner_gate_c2_2026-10-10.txt`
 

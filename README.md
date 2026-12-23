@@ -394,7 +394,7 @@ The commands below assume the environment has been activated successfully. Repro
 ### Run the active harmonization pipeline
 
 ```bash
-python src/pipeline/run_pipeline.py
+python src/pipeline/run_harmonization.py --input-dir data/raw/raw_json
 ```
 
 ### Evaluate the base dictionary extractor

@@ -1,5 +1,7 @@
 # Architecture — Clinical Harmonization Pipeline
 
+> **Status: historical (Gate C-2, 2026-10-09).** This document describes the earlier linking, routing and FHIR chain. It is not the active pipeline described in README.md and is not run by scripts/reproduce_core_results.sh. Its terminology is a small in-code mock, its extraction metrics and error counts come from earlier, superseded runs, and its 7.9% end-to-end figure is a raw count ratio that is invalid as a correctness metric. See MANIFEST.md for current results.
+
 **Version:** 1.0  
 **Last updated:** 2026-10-09
 
@@ -21,7 +23,7 @@ OMOP domain routing (drug_exposure, condition_occurrence)
 ↓
 FHIR transformation (Condition, MedicationRequest)
 ↓
-Error decomposition~
+Error decomposition
 ---
 
 ## Pipeline Stages

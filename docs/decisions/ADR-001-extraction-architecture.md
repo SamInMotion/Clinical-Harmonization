@@ -1,7 +1,7 @@
 # ADR-001: Extraction Architecture
 
 **Date:** 2026-10-07  
-**Status:** Proposed  
+**Status:** Accepted (implemented; see MANIFEST.md)  
 **Context:** BC5CDR NER baseline and transformer fine-tuning
 
 ---

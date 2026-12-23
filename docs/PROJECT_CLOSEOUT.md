@@ -313,7 +313,7 @@ Before presenting the repository as a public portfolio showcase:
 ## Reproducibility
 
 ```bash
-.venv/Scripts/python.exe src/pipeline/run_pipeline.py
+.venv/Scripts/python.exe src/pipeline/run_harmonization.py --input-dir data/raw/raw_json
 .venv/Scripts/python.exe src/ner/evaluate_dictionary_exp008.py
 .venv/Scripts/python.exe src/evaluation/evaluate_mapping_quality.py
 .venv/Scripts/python.exe src/evaluation/export_exp014a_development_predictions.py

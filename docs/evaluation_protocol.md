@@ -1,5 +1,7 @@
 # Evaluation Protocol — Clinical Harmonization Pipeline
 
+> **Status: sections 2 to 5 are historical (Gate C-2).** The linking, routing and FHIR stages and the raw end-to-end count ratio describe the earlier chain, which is not run by scripts/reproduce_core_results.sh. The 7.9% ratio is invalid as a correctness metric. See MANIFEST.md for current results.
+
 **Version:** 1.0  
 **Last updated:** 2026-10-09
 
@@ -28,7 +30,7 @@ This document describes the evaluation protocol for the clinical harmonization p
 - F1 = 2 * Precision * Recall / (Precision + Recall)
 
 **Current result (Gate C-2, 2026-10-10):**
-- Gold denominator: 9,965 location-level gold spans
+- Gold denominator: 9,956 unique location-level gold spans (9,965 location records before removing 9 duplicate records)
 - Precision: 0.7981
 - Recall: 0.5642
 - F1: 0.6611
@@ -126,7 +128,7 @@ This document describes the evaluation protocol for the clinical harmonization p
 
 ## Evaluation Design
 
-**Test set:** BC5CDR Test Set (500 abstracts, 9,965 location-level gold spans)
+**Test set:** BC5CDR Test Set (500 abstracts, 9,965 location records, 9,956 unique spans)
 
 **Coordinate system:** Passage-local offsets (not document-global)
 
