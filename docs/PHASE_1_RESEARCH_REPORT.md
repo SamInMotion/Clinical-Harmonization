@@ -102,7 +102,7 @@ All results are on the BC5CDR test set.
 | Word-boundary dictionary, EXP-009 | 0.8861 | 0.5641 | 0.6893 |
 | PubMedBERT epoch 3, EXP-007 | 0.5475 | 0.7322 | 0.6265 |
 | EXP-014A dictionary-preferred hybrid | 0.7609 | 0.7719 | 0.7664 |
-| **EXP-014C union-span reconciled hybrid** | **0.7806** | **0.7904** | **0.7854** |
+| EXP-014C union-span reconciled hybrid (design followed test-set error analysis) | 0.7806 | 0.7904 | 0.7854 |
 
 The dictionary extractor is more precise; PubMedBERT recovers more gold mentions. The hybrid combines these strengths: it substantially improves recall while retaining precision close to the dictionary baseline.
 
@@ -157,7 +157,7 @@ Of those 994 transformer-added false positives:
 
 The dominant failure mode was therefore **same-type span-boundary disagreement**, not wholly invented entities.
 
-### EXP-014D: union-span hybrid
+### EXP-014C and EXP-014D: union-span hybrid
 
 Union-span reconciliation reduced total false positives from 2,415 to 2,212 while improving precision, recall, and F1.
 
@@ -176,7 +176,7 @@ However, 355 of 374 reconciled-union false positives still partially overlapped 
 
 **The EXP-014C union-span reconciled hybrid is the current best evaluated configuration, but it is not promoted to production.**
 
-It improves both precision and recall relative to the dictionary-preferred hybrid, and it achieves the best frozen test-set F1: 0.7854. However, its remaining errors are still predominantly boundary artifacts. These can propagate into incorrect normalized mentions, concept candidates, or routed records.
+It improves both precision and recall relative to the dictionary-preferred hybrid, and it achieves the best test-set F1 of the evaluated configurations, 0.7854. Its design followed test-set error analysis (EXP-014B), so that figure is not an unbiased estimate; the development-selected frozen result is EXP-014A, F1 0.7664. However, its remaining errors are still predominantly boundary artifacts. These can propagate into incorrect normalized mentions, concept candidates, or routed records.
 
 A production promotion decision would require evidence about how these errors affect downstream mapping, routing, review workload, and clinical-data quality.
 

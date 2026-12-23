@@ -81,6 +81,6 @@ Generated files under `output/` are not committed.
 
 ## Claims boundary
 
-EXP-014C establishes that a development-selected union-span reconciliation strategy improves the frozen hybrid’s test-set performance under location-level, type-aware exact-span matching.
+EXP-014C establishes that a development-selected union-span reconciliation strategy improves the frozen hybrid’s test-set performance under location-level, type-aware exact-span matching. The candidate strategies were motivated by EXP-014B, which analyzed false positives on the test set. Selection among them used the development set, but the strategy design was not blind to the test set, so the reported test F1 is not an unbiased estimate.
 
 It does not establish clinical correctness, OMOP CDM validity, FHIR conformance, deployment readiness, generalization beyond BC5CDR, or that the reconciled hybrid is safe for downstream harmonization without error analysis.

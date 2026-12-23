@@ -12,7 +12,7 @@ The central objective is to understand how extraction methods, confidence-based 
 
 Using BC5CDR, this project compares a deterministic dictionary extractor, a fine-tuned PubMedBERT extractor, and confidence-thresholded hybrids. It then asks whether better extraction actually produces more reliable standardized clinical representations.
 
-The main finding is that improved extraction does not automatically solve harmonization. A development-selected, frozen hybrid combining dictionary predictions with high-confidence PubMedBERT predictions achieved **0.7806 precision, 0.7904 recall, and 0.7854 F1** on the BC5CDR test set—higher recall and F1 than the dictionary alone, with only a small precision reduction.
+The main finding is that improved extraction does not automatically solve harmonization. A development-selected, frozen hybrid (EXP-014A) that keeps every dictionary prediction and adds high-confidence, non-overlapping PubMedBERT predictions achieved **0.7609 precision, 0.7719 recall, and 0.7664 F1** on the BC5CDR test set, against 0.7981, 0.5642 and 0.6611 for the dictionary alone. A follow-up union-span reconciliation (EXP-014C) reached 0.7806, 0.7904 and 0.7854. It is reported separately because its design followed test-set error analysis (EXP-014B), so that figure is not a blind estimate.
 
 However, error analysis showed that many remaining hybrid errors were span-boundary disagreements rather than entirely invented mentions. Because those errors can still produce incorrect normalized mentions or concept candidates, the hybrid is retained as an evaluated research configuration rather than promoted to production.
 
