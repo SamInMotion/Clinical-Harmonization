@@ -177,7 +177,9 @@ class BC5CDRDataset(Dataset):
             if entity_type not in ("Chemical", "Disease"):
                 continue
 
-            for location in annotation["locations"]:
+            for location_index, location in enumerate(
+                annotation["locations"]
+            ):
                 start = location["local_offset"]
                 end = start + location["length"]
 
@@ -195,7 +197,11 @@ class BC5CDRDataset(Dataset):
                 ]
 
                 for position, token_index in enumerate(overlapping_tokens):
-                    prefix = "B" if position == 0 else "I"
+                    prefix = (
+                        "B"
+                        if location_index == 0 and position == 0
+                        else "I"
+                    )
                     labels[token_index] = f"{prefix}-{entity_type}"
 
         return [
