@@ -91,6 +91,30 @@ Earlier E01–E06 entries and historical results remain provenance. They are not
 | S20 | `src/evaluation/export_exp014a_development_predictions.py` | Export development-set gold, dictionary, and PubMedBERT predictions with confidence | Complete |
 | S21 | `src/evaluation/evaluate_exp014a_development_threshold_sweep.py` | Development-only threshold selection | Complete |
 | S22 | `src/evaluation/evaluate_exp014a_frozen_test_hybrid.py` | Final frozen-threshold test evaluation | Complete |
+| S23 | `src/evaluation/analyze_exp014b_hybrid_false_positives.py` | Analyze false positives from the EXP-014A frozen hybrid extractor | Registered 2026-12-23; in reproduction script |
+| S24 | `src/evaluation/evaluate_exp014c_development_span_reconciliation.py` | Evaluate span-reconciliation strategies for the EXP-014A hybrid extractor (development set) | Registered 2026-12-23; in reproduction script |
+| S25 | `src/evaluation/evaluate_exp014c_frozen_test_span_reconciliation.py` | Evaluate the EXP-014C frozen union-span strategy on test data | Registered 2026-12-23; in reproduction script |
+| S26 | `src/evaluation/analyze_exp014d_union_span_false_positives.py` | Analyze false positives from the EXP-014C frozen union-span hybrid | Registered 2026-12-23; in reproduction script |
+| S27 | `src/ner/train_pubmedbert.py` | Full PubMedBERT fine-tuning for BC5CDR NER; writes the training log dated 2026-10-11 alongside the epoch-3 checkpoint | Registered 2026-12-23; not in reproduction script |
+| S28 | `src/ner/training_feasibility.py` | EXP-005: estimate PubMedBERT fine-tuning feasibility on CPU | Registered 2026-12-23 |
+| S29 | `src/ner/overfit_preflight.py` | EXP-004: tiny CPU overfit preflight for BC5CDR transformer NER | Registered 2026-12-23 |
+| S30 | `src/ner/evaluate_transformer.py` | Evaluation script for transformer NER | Registered 2026-12-23 |
+| S31 | `src/ner/model_access_probe.py` | Check whether candidate biomedical transformer models are accessible | Registered 2026-12-23 |
+| S32 | `src/ner/inspect_development_data.py` | Inspect development-set data (no docstring in the file) | Registered 2026-12-23 |
+| S33 | `src/ner/scispacy_ner.py` | Use scispaCy biomedical NER for BC5CDR | Registered 2026-12-23; see requirements finding CH-32 |
+| S34 | `src/ner/gold_spans.py` | Shared gold-span extraction for BC5CDR BioC annotations | Registered 2026-12-23 |
+| S35 | `src/ner/evaluate_ner.py` | Evaluate dictionary-based NER baseline on BC5CDR | Registered 2026-12-23 |
+| S36 | `src/ner/debug_errors.py` | Debug dictionary baseline errors | Registered 2026-12-23 |
+| S37 | `src/pipeline/evaluate_lexical_strategies.py` | Compare dictionary extraction strategies against BC5CDR test gold (EXP-009) | Registered 2026-12-23 |
+| S38 | `src/pipeline/diagnose_extraction_difference.py` | Diagnose why EXP-009 extracts more occurrences than the submitted MVP | Registered 2026-12-23 |
+| S39 | `src/linking/entity_linking.py` | Entity linking for BC5CDR against a small hard-coded terminology | Gate C-2 chain; historical; not in reproduction script |
+| S40 | `src/mapping/omop_routing.py` | OMOP domain routing for BC5CDR | Gate C-2 chain; historical; not in reproduction script |
+| S41 | `src/mapping/fhir_transform.py` | FHIR representation for BC5CDR; output is not conformance-tested | Gate C-2 chain; historical; not in reproduction script |
+| S42 | `src/evaluation/audit_exp014a_documentation.py` | Audit documentation for consistent EXP-014A evidence claims | Registered 2026-12-23 |
+| S43 | `src/evaluation/audit_hybrid_experiment_records.py` | Audit EXP-012 and EXP-013 experiment records for correct status labels | Registered 2026-12-23 |
+| S44 | `src/evaluation/audit_release_artifacts.py` | Audit tracked repository artifacts for public-release and provenance risks | Registered 2026-12-23 |
+
+Tests: `tests/golden/` holds four modules (`test_bioc_locations.py`, `test_gold_spans.py`, `test_ner.py`, `test_transformer_bio_locations.py`) with 11 tests.
 
 ---
 
