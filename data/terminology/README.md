@@ -48,7 +48,7 @@ This enables interoperability across systems and research studies.
 
 ## Synthetic fixture
 
-`synthetic_omop_exercise_vocabulary.json` is a synthetic 29-concept fixture with the same top-level schema as the assessment-supplied vocabulary. It contains 17 synthetic drug concepts, 12 synthetic condition concepts, and one synthetic observation concept.
+`synthetic_omop_exercise_vocabulary.json` is a synthetic 29-concept fixture with the same top-level schema as the assessment-supplied vocabulary. It contains 17 synthetic drug concepts, 11 synthetic condition concepts, and one synthetic observation concept.
 
 It is intended only for schema-level and pipeline smoke testing. It does not reproduce EXP-010 harmonization results and must not be presented as equivalent to the assessment vocabulary.
 

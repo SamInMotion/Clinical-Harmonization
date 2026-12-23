@@ -102,7 +102,8 @@ The hybrid is **not promoted to the production harmonization pipeline**. Its fal
 The active harmonization pipeline uses a deliberately incomplete vocabulary of 29 concepts:
 
 - 17 drug concepts
-- 12 condition concepts
+- 11 condition concepts
+- 1 observation concept
 
 Mentions are normalized using controlled rules and matched against vocabulary entries and approved variants.
 

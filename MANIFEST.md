@@ -12,7 +12,7 @@ The active implementation is EXP-010, evaluated by EXP-011.
 
 - Production extractor: dictionary word-boundary strategy from EXP-009.
 - Verified base-dictionary test baseline: EXP-008.
-- Active harmonization vocabulary: 29 concepts (17 drugs, 12 conditions).
+- Active harmonization vocabulary: 29 concepts (17 drugs, 11 conditions, 1 observation).
 - Active pipeline output: 6,338 extracted occurrences; 651 mapped; 5,687 unmapped.
 - Mapping rate over extracted occurrences: 10.3%.
 - EXP-009 word-boundary extraction: precision 0.8861, recall 0.5641, F1 0.6893.

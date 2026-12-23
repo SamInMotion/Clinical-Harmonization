@@ -30,7 +30,7 @@ Phase 1 focuses on biomedical entity extraction, controlled-vocabulary mapping, 
 
 It deliberately does **not** claim end-to-end clinical correctness, OMOP CDM validity, FHIR conformance, semantic entity linking, LLM-based mapping, LOINC mapping, de-identification, or production deployment readiness.
 
-The active harmonization vocabulary contains 29 concepts: 17 drugs, 12 conditions, and one observation concept. It is intentionally incomplete, allowing the project to distinguish extraction failure from vocabulary-driven abstention.
+The active harmonization vocabulary contains 29 concepts: 17 drugs, 11 conditions, and one observation concept. It is intentionally incomplete, allowing the project to distinguish extraction failure from vocabulary-driven abstention.
 
 ---
 

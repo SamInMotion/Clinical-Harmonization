@@ -69,7 +69,7 @@ Harmonized occurrence records
 Static HTML dashboard
 ```
 
-The active vocabulary contains 29 concepts: 17 drugs and 12 conditions. It is deliberately incomplete.
+The active vocabulary contains 29 concepts: 17 drugs, 11 conditions, and 1 observation concept. It is deliberately incomplete.
 
 Routing policy:
 
