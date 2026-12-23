@@ -1,0 +1,2 @@
+# Optional scispaCy baseline (src/ner/scispacy_ner.py). Not installed in the tested environment. Not verified.
+spacy>=3.6.0
