@@ -6,6 +6,8 @@
 
 ## Directory Structure
 
+Only this README and `data/terminology/` are tracked. `data/raw/` is local and untracked: it holds the BC5CDR files and the 500 raw JSON abstracts in `raw_json/` that `run_harmonization.py` reads. The SNOMED, ICD-10-CM, RxNorm and LOINC directories, `processed/` and `synthetic_fhir/` shown below are not part of the current pipeline and are not tracked.
+
 data/
 ├── raw/
 │ └── bc5cdr/
@@ -31,7 +33,7 @@ data/
 ## BC5CDR Corpus
 
 **Source:** Hugging Face (`bigbio/bc5cdr`)  
-**License:** CC-BY 3.0  
+**License:** Not restated here. The BigBio mirror lists Public Domain Mark 1.0. Confirm the terms with the BioCreative distributors before redistributing BC5CDR-derived files (see `MANIFEST.md`, P12).  
 **Citation:** Li et al. (2016), DOI: 10.1093/database/baw068
 
 ### Format
@@ -129,7 +131,7 @@ for doc in root.findall('document'):
 
 ## Data Provenance
 
-See `MANIFEST.md` for complete data source inventory and `docs/terminology_versions.md` for specific terminology releases used in experiments.
+See `MANIFEST.md` for the data source inventory. No separate terminology-version record is kept; the active vocabulary is a local 29-concept file described in `README.md`.
 
 ---
 
@@ -139,4 +141,4 @@ See `MANIFEST.md` for complete data source inventory and `docs/terminology_versi
 
 ---
 
-**Last updated:** 2026-10-07
+**Last updated:** 2026-12-23

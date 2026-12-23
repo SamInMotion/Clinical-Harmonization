@@ -8,6 +8,8 @@ set -euo pipefail
 #   data/raw/bc5cdr/CDR_Data/CDR.Corpus.v010516/
 # - The trained PubMedBERT epoch-3 checkpoint must be available at:
 #   output/training/pubmedbert_bc5cdr/epoch_3/
+# - The 500 raw BC5CDR JSON abstracts must be available at:
+#   data/raw/raw_json/
 # - The assessment-supplied vocabulary must be available locally at:
 #   data/terminology/omop_exercise_vocabulary.json
 #
@@ -30,6 +32,7 @@ REQUIRED_PATHS=(
   "data/raw/bc5cdr/CDR_Data/CDR.Corpus.v010516/CDR_TestSet.BioC.xml"
   "data/terminology/bc5cdr_dictionary.json"
   "data/terminology/omop_exercise_vocabulary.json"
+  "data/raw/raw_json"
   "output/training/pubmedbert_bc5cdr/epoch_3"
 )
 

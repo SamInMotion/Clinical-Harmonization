@@ -364,8 +364,8 @@ For experiments involving model thresholds or hybrid predictions, threshold sele
 Clone the repository and create a virtual environment:
 
 ```bash
-git clone [https://github.com/SamInMotion/Clinical-Harmonization.git](https://github.com/SamInMotion/Clinical-Harmonization.git)
-cd clinical-harmonization
+git clone https://github.com/SamInMotion/Clinical-Harmonization.git
+cd Clinical-Harmonization
 
 python -m venv .venv
 ```
@@ -387,6 +387,8 @@ Install the dependencies:
 ```bash
 python -m pip install -r requirements.txt
 ```
+
+The runtime requirements pin the versions of the recorded environment (Python 3.14.4). To run the tests, install `requirements-dev.txt` instead and run `python -m pytest -q`. The spaCy baseline in `src/ner/scispacy_ner.py` needs `requirements-optional.txt` and has not been verified.
 
 If activation has not been verified, invoke the project interpreter explicitly.
 
@@ -480,6 +482,8 @@ The primary corpus is BC5CDR, the BioCreative V Chemical Disease Relation corpus
 The project uses a controlled vocabulary for the active harmonization experiments. Additional terminology resources may be considered in future work, but their presence in the repository or local environment does not imply that they are used by the active pipeline.
 
 Before distributing the repository, verify the source, version, license, and redistribution permissions of every dataset and terminology resource included in the public release. In particular, ensure that any vocabulary supplied as part of an interview or assessment exercise is not redistributed without permission.
+
+The 29-concept assessment vocabulary (`data/terminology/omop_exercise_vocabulary.json`) is not in this repository. `data/terminology/synthetic_omop_exercise_vocabulary.json` has the same schema and the same domain composition (17 Drug, 11 Condition, 1 Observation) but synthetic concept names, so it exercises the code and cannot reproduce the reported mapping results. `run_harmonization.py` requires exactly 29 concepts, each with `concept_id`, `concept_name`, `domain_id` and `vocabulary_id`. The 29 concept names the mapping evaluation expects are listed in `src/evaluation/evaluate_mapping_quality.py`.
 
 ### BC5CDR citation
 
