@@ -97,9 +97,14 @@ test-set gold entities.
 | Vocabulary-representable mapped records | 629 |
 | Vocabulary recall | 0.9722 |
 
-The high mapping precision confirms that controlled normalization added
-valid plural variants rather than arbitrary fuzzy matches. The pipeline maps
-629 of 647 vocabulary-representable gold entities.
+Corrected 2026-12-23. An earlier version of this record said that the high
+mapping precision confirmed the controlled plural variants. The measurement
+supports a narrower statement. Controlled variants (plural, possessive and
+spelling-alias rules, applied by exact lookup with no fuzzy matching) produced
+111 of the 651 mapped records. Of these, 104 (93.7%) are gold-supported,
+against 525 of 540 (97.2%) for exact-form matches. The unsupported records
+fail on span or type. The pipeline maps 629 of 647 vocabulary-representable
+gold entities.
 
 ## Accepted result
 

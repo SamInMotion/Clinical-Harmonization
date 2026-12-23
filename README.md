@@ -95,7 +95,7 @@ Confidence is the maximum softmax probability assigned to the predicted class am
 
 The 0.95 threshold was selected using the BC5CDR development set only. The frozen configuration was then evaluated once on the untouched BC5CDR test set.
 
-The hybrid is **not promoted to the production harmonization pipeline**. Its false positives must first be analyzed in EXP-014B.
+The hybrid is **not promoted to the production harmonization pipeline**. Its false positives were analyzed in EXP-014B and EXP-014D (see below); neither hybrid configuration has been promoted.
 
 ### Controlled-vocabulary mapping
 
@@ -273,6 +273,19 @@ The development-selected hybrid improves recall from 0.5642 to 0.7719 relative t
 
 This is the current authoritative hybrid result. It does not establish production readiness; EXP-014B false-positive analysis is required before any promotion decision.
 
+### EXP-014B to EXP-014D: false-positive analysis and span reconciliation
+
+EXP-014B analyzed the false positives of the frozen 0.95 hybrid on the BC5CDR test set. Of its 994 transformer-added false positives, 716 (72%) partially overlapped a same-type gold entity, and 118 occurred at confidence 0.99 or above, so raising the threshold alone was not a sufficient remedy.
+
+EXP-014C compared five span-reconciliation strategies for overlapping same-type dictionary and PubMedBERT predictions. The strategy was selected on the development set. Its candidates were motivated by the test-set analysis in EXP-014B, so the test result is not a blind estimate.
+
+| System | Predicted | True positives | False positives | False negatives | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| EXP-014A dictionary-preferred hybrid | 10,100 | 7,685 | 2,415 | 2,271 | 0.7609 | 0.7719 | 0.7664 |
+| EXP-014C union-span hybrid | 10,081 | 7,869 | 2,212 | 2,087 | 0.7806 | 0.7904 | 0.7854 |
+
+EXP-014D analyzed the union-span hybrid's false positives. Total false positives fall from 2,415 to 2,212, and 355 of the 374 reconciled-union false positives still partially overlap gold, so span-boundary disagreement remains the dominant error class. Neither hybrid is promoted to production.
+
 ## Harmonization and Mapping Evaluation
 
 ### Active pipeline: EXP-010
@@ -309,6 +322,8 @@ Under the project’s evaluation criteria, a mapped record is considered gold-su
 | Vocabulary recall under the defined criteria | 0.9722 |
 
 These results indicate that most produced mappings satisfy the project’s span, type, and lexical-support criteria.
+
+The lexical criterion was applied to all 651 mapped records and none failed it, so the 22 unsupported mappings fail on span or type. Mapping precision therefore measures whether the extracted span and type match a gold entity (629 of 651) and is not an independent check of concept assignment. The 111 mapped records produced by a plural, possessive or spelling-alias rule are gold-supported at 93.7% (104 of 111), against 97.2% (525 of 540) for exact-form matches.
 
 They should not be interpreted as definitive clinical semantic validation. Lexical agreement and entity-type agreement do not, by themselves, establish that a standardized concept is clinically equivalent to the source mention or suitable for a particular OMOP destination.
 

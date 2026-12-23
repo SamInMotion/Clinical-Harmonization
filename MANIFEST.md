@@ -24,7 +24,7 @@ The current authoritative hybrid result is EXP-014A:
 
 - Threshold selected on BC5CDR development set only: 0.95.
 - Frozen hybrid test result: P 0.7609, R 0.7719, F1 0.7664.
-- The hybrid is not promoted to production pending EXP-014B false-positive analysis.
+- The hybrid is not promoted to production. EXP-014B and EXP-014D analyzed its false positives. EXP-014C union-span (P 0.7806, R 0.7904, F1 0.7854) is the best evaluated configuration, but its design followed test-set error analysis, so that figure is not a blind estimate.
 
 EXP-013 remains an exploratory test-set threshold sweep. Its results must not be presented as independently selected operating points.
 
@@ -115,7 +115,9 @@ Earlier E01–E06 entries and historical results remain provenance. They are not
 | EXP-012 | Hybrid extraction evaluation | Does adding non-overlapping transformer predictions improve the dictionary extractor? | Complete |
 | EXP-013 | Confidence-threshold sweep | Can confidence filtering improve the hybrid precision-recall balance? | Complete; exploratory test-set model selection |
 | EXP-014A | Development threshold selection and frozen test evaluation | Can a hybrid threshold be selected without test-set leakage and evaluated once on test data? | Complete; authoritative hybrid evaluation |
-| EXP-014B | Hybrid false-positive analysis | Are the frozen hybrid’s added false positives understandable, bounded, and safe for downstream harmonization? | Not started |
+| EXP-014B | Hybrid false-positive analysis | Are the frozen hybrid’s added false positives understandable, bounded, and safe for downstream harmonization? | Complete; hybrid not promoted as-is |
+| EXP-014C | Span reconciliation and frozen test evaluation | Can span reconciliation reduce same-type boundary mismatch errors identified in EXP-014B while preserving recall? | Complete; strategy design followed test-set error analysis; best evaluated, not promoted |
+| EXP-014D | Union-span hybrid false-positive analysis | Does union-span reconciliation reduce false positives without introducing a new dominant error class? | Complete; union-span retained as best evaluated, not promoted |
 
 ---
 
@@ -286,6 +288,13 @@ Final test evaluation:
 
 ---
 
+### EXP-014B to EXP-014D: false-positive analysis and span reconciliation
+
+- EXP-014B (test-set analysis of the 0.95 hybrid): 716 of 994 transformer-added false positives are same-type partial overlaps (72%); 118 occur at confidence 0.99 or above.
+- EXP-014C (strategy selected on the development set; candidates motivated by EXP-014B): union-span test result P 0.7806, R 0.7904, F1 0.7854 (TP 7,869, FP 2,212, FN 2,087). Not a blind estimate.
+- EXP-014D (analysis of the union-span hybrid): 2,212 false positives (844 dictionary-origin, 994 PubMedBERT-added, 374 reconciled-union); 355 of the 374 reconciled-union false positives partially overlap gold.
+- Decision: neither hybrid is promoted.
+
 ## Harmonization and mapping results
 
 ### EXP-010: controlled harmonization and routing
@@ -385,8 +394,8 @@ Gold-supported means that the mapped record matches a gold entity’s document-l
 | Controlled harmonization | ✅ Complete | EXP-010: 6,338 occurrences; 651 mapped; 5,687 unmapped. |
 | Domain-safe routing | ✅ Complete | 371 `drug_exposure`; 280 `condition_occurrence`; Observation-domain concepts not routed. |
 | Mapping-quality evaluation | ✅ Complete | EXP-011: mapping precision 0.9662; vocabulary recall 0.9722. |
-| Hybrid extraction | ✅ Complete | EXP-012 complete; EXP-013 exploratory; EXP-014A authoritative frozen evaluation. |
-| Hybrid promotion decision | ❌ Not made | Requires EXP-014B false-positive analysis. |
+| Hybrid extraction | ✅ Complete | EXP-012 complete; EXP-013 exploratory; EXP-014A authoritative frozen evaluation; EXP-014B to EXP-014D complete. |
+| Hybrid promotion decision | ❌ Not made | EXP-014B and EXP-014D completed. Production promotion needs evidence on downstream mapping, routing and review workload. |
 | Dashboard | ✅ Implemented | `src/pipeline/build_dashboard.py`; generated HTML remains uncommitted. |
 | Golden tests | ⚠️ Limited | Focused Gate C regression tests exist; comprehensive end-to-end coverage remains limited. |
 | Architecture decision records | ⚠️ Partial | Gate C/D decisions are recorded in the state register; standalone ADRs remain incomplete. |
