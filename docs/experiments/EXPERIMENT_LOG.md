@@ -120,6 +120,8 @@ multi-location annotations.
 
 **Follow-up:** Run a tiny CPU overfit preflight before full training.
 
+**Addendum 2026-12-23 (audit):** Commit 4ee619e changed `_build_bio_labels` so that the first overlapping token of every location received B, which labelled the first token of each later location of a discontinuous annotation as B (21 training positions differed from 408b042, all I to B). The Gate C-3 rule was restored in 19cf96e. Against 408b042 the training labels now differ at 1 of 129,063 positions (passage 15863244, token 199), where a gold annotation offset starts two characters early, inside the token. The stored epoch-3 checkpoint was trained on 2026-10-11, after 408b042 and before 4ee619e.
+
 ---
 
 ## EXP-002: Partial-overlap false-negative audit
