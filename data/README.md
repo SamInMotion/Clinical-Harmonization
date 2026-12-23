@@ -49,12 +49,13 @@ BioC XML format with:
 
 ### Statistics
 
-| Split | Abstracts | Chemicals | Diseases | Relations |
-|-------|-----------|-----------|----------|-----------|
-| Training | 500 | ~1,470 | ~1,940 | ~1,040 |
-| Development | 500 | ~1,470 | ~1,940 | ~1,040 |
-| Test | 500 | ~1,469 | ~1,938 | ~1,036 |
-| **Total** | **1,500** | **4,409** | **5,818** | **3,116** |
+| Split | Abstracts | Annotations | Location records | Unique typed spans | Chemical | Disease |
+|-------|-----------|-------------|------------------|--------------------|----------|---------|
+| Training | 500 | 9,570 | 9,643 | 9,624 | 5,209 | 4,415 |
+| Development | 500 | 9,773 | 9,816 | 9,797 | 5,354 | 4,443 |
+| Test | 500 | 9,928 | 9,965 | 9,956 | 5,398 | 4,558 |
+
+Counted from the BioC XML with `src/ner/load_bc5cdr.py` on 2026-12-23. Annotations are BioC annotation elements. Location records count every location of a discontinuous annotation. Unique typed spans remove duplicate location records (19 in training, 19 in development, 9 in test). The BC5CDR authors report 4,409 chemicals, 5,818 diseases and 3,116 chemical-disease relations for the whole corpus; those totals are not mention counts. Relations are not used by this project and were not counted here.
 
 ---
 

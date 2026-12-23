@@ -553,9 +553,9 @@ Historical corrections and superseded results are documented in the project reco
 
 ## License
 
-The repository license has not yet been finalised.
+The code in this repository is released under the MIT License (see `LICENSE`).
 
-Before public release, select a license appropriate to the project’s code and verify that the included datasets, terminology resources, and other artifacts can legally be distributed under the proposed arrangement. A code license does not override the terms governing third-party data or terminology.
+The MIT License covers the code only. BC5CDR and the BC5CDR-derived dictionaries in `data/terminology/` are governed by the terms of the corpus and are not relicensed here; see `data/README.md` and `MANIFEST.md` (P12). The assessment-supplied OMOP exercise vocabulary is not distributed. A code license does not override the terms governing third-party data or terminology.
 
 ## Contact
 
