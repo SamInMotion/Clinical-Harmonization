@@ -168,6 +168,8 @@ These findings motivate hybrid extraction and confidence-based filtering. They d
 
 ### Word-boundary dictionary: EXP-009
 
+Gold counts in this README are unique location-level, type-aware spans. The BC5CDR test set holds 9,956 of them, drawn from 9,965 location records in the BioC XML (see `data/README.md`).
+
 | Metric | Result |
 |---|---:|
 | Gold entities | 9,956 |
@@ -271,7 +273,7 @@ Final test-set evaluation:
 
 The development-selected hybrid improves recall from 0.5642 to 0.7719 relative to the dictionary while reducing precision from 0.7981 to 0.7609. It improves F1 from 0.6611 to 0.7664.
 
-This is the current authoritative hybrid result. It does not establish production readiness; EXP-014B false-positive analysis is required before any promotion decision.
+This is the current authoritative hybrid result. It does not establish production readiness. EXP-014B to EXP-014D, described below, analyze its false positives and a span-reconciliation variant, and a promotion decision still requires evidence on downstream mapping, routing, and review workload.
 
 ### EXP-014B to EXP-014D: false-positive analysis and span reconciliation
 
@@ -509,7 +511,7 @@ After placing the required BC5CDR files, trained PubMedBERT checkpoint, and the 
 ./scripts/reproduce_core_results.sh
 ```
 
-The script checks for the required local inputs, runs the main pipeline and evaluation experiments, and regenerates the principal result and dashboard artifacts. It does not download or redistribute the BC5CDR corpus, trained model checkpoint, or externally supplied vocabulary.
+The script checks for the required local inputs, runs the main pipeline and evaluation experiments, and regenerates the principal result and dashboard artifacts. It does not retrain the PubMedBERT checkpoint, and it does not rerun EXP-007, EXP-009, the abbreviation-expansion evaluation, or the error decomposition; their reported figures rest on stored outputs. It does not download or redistribute the BC5CDR corpus, trained model checkpoint, or externally supplied vocabulary.
 
 ## Scope and Limitations
 

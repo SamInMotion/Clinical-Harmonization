@@ -79,6 +79,10 @@ It is not promoted to the production harmonization pipeline yet. EXP-014B analyz
 
 Generated files under `output/` are not committed.
 
+## Sensitivity note
+
+The union-span reconciliation removes replaced dictionary records by key, so the order in which predictions are processed can change which records survive. On the test set, reordering changes at most 3 predictions, leaves the true positives unchanged, and changes F1 by 0.0001.
+
 ## Claims boundary
 
 EXP-014C establishes that a development-selected union-span reconciliation strategy improves the frozen hybrid’s test-set performance under location-level, type-aware exact-span matching. The candidate strategies were motivated by EXP-014B, which analyzed false positives on the test set. Selection among them used the development set, but the strategy design was not blind to the test set, so the reported test F1 is not an unbiased estimate.

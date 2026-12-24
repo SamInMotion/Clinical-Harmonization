@@ -141,7 +141,7 @@ A gold-supported mapping means that the mapped record matches a gold entity’s 
 
 ## 6. Error analysis
 
-### EXP-014B: dictionary-preferred hybrid
+### EXP-014B: false positives of the dictionary-preferred hybrid
 
 The dictionary-preferred hybrid produced 2,415 false positives, of which 994 were added by PubMedBERT.
 
