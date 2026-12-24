@@ -127,7 +127,7 @@ multi-location annotations.
 ## EXP-002: Partial-overlap false-negative audit
 
 **Date:** 2026-10-11  
-**Status:** IN PROGRESS  
+**Status:** COMPLETED — ANALYSIS ONLY  
 **Research question:** Are the 891 partial-overlap false negatives caused by
 a small number of consistent boundary, punctuation, or normalization
 patterns that can be addressed without sacrificing precision?
@@ -147,7 +147,9 @@ changing the matcher.
 - Produce counts, representative examples, and candidate intervention
   categories.
 
-**Decision:** Pending audit results.
+**Decision:** Not recorded at the time of the analysis. Later span-reconciliation work on the hybrid is recorded in EXP-014B to EXP-014D.
+
+**Result (from `output/evaluation/partial_overlap_analysis.json`):** 867 of 4,069 development false negatives (21.3%) partially overlapped a dictionary prediction: 757 where the gold span contains the prediction, 107 where the prediction contains the gold span and 3 where the prediction ends later. The research question above cites 891, which the analysis output does not reproduce.
 
 **Provenance:**
 
