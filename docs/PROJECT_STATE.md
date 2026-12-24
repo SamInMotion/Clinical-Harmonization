@@ -502,10 +502,10 @@ The hybrid is **not promoted** to the production pipeline. EXP-014B must analyze
 Before presenting the repository as a public portfolio showcase:
 
 1. Confirm whether `data/terminology/omop_exercise_vocabulary.json` may be redistributed.
-2. Replace assessment-supplied vocabulary with a synthetic fixture or independently sourced, appropriately licensed vocabulary if redistribution is not permitted.
+2. Replace externally supplied vocabulary with a synthetic fixture or independently sourced, appropriately licensed vocabulary if redistribution is not permitted.
 3. Document the source, license, and acquisition instructions for BC5CDR.
 4. Review BC5CDR-derived dictionaries for redistribution permissions.
-5. Review `.llm-provenance.md`, assessment-specific wording, and session notes for confidential material.
+5. Review `.llm-provenance.md`, wording specific to the supplied vocabulary, and session notes for confidential material.
 6. Do not commit generated files under `output/`.
 
 ---
@@ -515,7 +515,7 @@ Before presenting the repository as a public portfolio showcase:
 
 1. Commit EXP-014D documentation and the EXP-014B analysis script.
 2. Correct dashboard metric labels and separate mapping rate, vocabulary coverage, mapping precision, and end-to-end yield.
-3. Complete the terminology and assessment-artifact redistribution audit.
+3. Complete the terminology and external-artifact redistribution audit.
 4. Add a clean setup and one-command reproduction path.
 5. Add per-mention gold-to-standardized-concept evaluation before making end-to-end correctness claims.
 6. If extending the hybrid, investigate span-boundary modeling or downstream error-cost evaluation rather than additional confidence-threshold tuning.

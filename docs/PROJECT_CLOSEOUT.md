@@ -302,10 +302,10 @@ This project does **not** support claims of:
 Before presenting the repository as a public portfolio showcase:
 
 1. Confirm whether `data/terminology/omop_exercise_vocabulary.json` may be redistributed.
-2. Replace assessment-supplied vocabulary with a synthetic fixture or independently sourced, appropriately licensed vocabulary if redistribution is not permitted.
+2. Replace externally supplied vocabulary with a synthetic fixture or independently sourced, appropriately licensed vocabulary if redistribution is not permitted.
 3. Document the source, license, and acquisition instructions for BC5CDR.
 4. Review BC5CDR-derived dictionaries for redistribution permissions.
-5. Review `.llm-provenance.md`, assessment-specific wording, and session notes for confidential material.
+5. Review `.llm-provenance.md`, wording specific to the supplied vocabulary, and session notes for confidential material.
 6. Do not commit generated files under `output/`.
 
 ---
@@ -342,7 +342,7 @@ output/dashboard/clinical_harmonization_dashboard.html
 1. Complete EXP-014B: analyze false positives introduced by the frozen 0.95 hybrid.
 2. Decide whether to promote, modify, or reject the hybrid based on the error analysis.
 3. Correct metric labels in the dashboard and separate mapping rate, vocabulary coverage, mapping precision, and end-to-end yield.
-4. Complete the terminology and assessment-artifact redistribution audit.
+4. Complete the terminology and external-artifact redistribution audit.
 5. Add a clean setup and one-command reproduction path.
 6. Add per-mention gold-to-standardized-concept evaluation before making end-to-end correctness claims.
 7. Expand the controlled vocabulary and measure the effect on mapping rate, vocabulary coverage, and mapping precision.

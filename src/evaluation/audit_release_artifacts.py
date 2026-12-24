@@ -34,7 +34,7 @@ def main():
             if path.startswith(pattern) or path == pattern:
                 if pattern == "data/terminology/omop_exercise_vocabulary.json":
                     failures.append(
-                        f"ASSESSMENT VOCABULARY TRACKED: {path}"
+                        f"EXTERNALLY SUPPLIED VOCABULARY TRACKED: {path}"
                     )
                 elif pattern == "data/raw/":
                     failures.append(f"RAW DATASET TRACKED: {path}")

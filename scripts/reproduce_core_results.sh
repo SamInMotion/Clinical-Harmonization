@@ -10,10 +10,10 @@ set -euo pipefail
 #   output/training/pubmedbert_bc5cdr/epoch_3/
 # - The 500 raw BC5CDR JSON abstracts must be available at:
 #   data/raw/raw_json/
-# - The assessment-supplied vocabulary must be available locally at:
+# - The externally supplied vocabulary must be available locally at:
 #   data/terminology/omop_exercise_vocabulary.json
 #
-# This script does not download restricted or assessment-specific data.
+# This script does not download restricted or externally supplied data.
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$PROJECT_ROOT"
@@ -39,7 +39,7 @@ REQUIRED_PATHS=(
 for required_path in "${REQUIRED_PATHS[@]}"; do
   if [[ ! -e "$required_path" ]]; then
     echo "Missing required input: $required_path"
-    echo "This repository does not redistribute the BC5CDR corpus, trained checkpoint, or assessment vocabulary."
+    echo "This repository does not redistribute the BC5CDR corpus, trained checkpoint, or externally supplied vocabulary."
     exit 1
   fi
 done

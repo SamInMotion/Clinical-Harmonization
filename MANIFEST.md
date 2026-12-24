@@ -46,7 +46,7 @@ Earlier E01–E06 entries and historical results remain provenance. They are not
 | D06 | Synthetic FHIR | Synthetic patient records | Generated | `data/synthetic_fhir/` | Not created |
 | D07 | Base BC5CDR dictionary | Dictionary built from BC5CDR training annotations | Project artifact; redistribution status to confirm | `data/terminology/bc5cdr_dictionary.json` | Implemented |
 | D08 | Abbreviation-expanded dictionary | Base dictionary plus training-derived acronym aliases | Project artifact; redistribution status to confirm | `data/terminology/bc5cdr_dictionary_abbreviation_expanded.json` | Evaluated negative result |
-| D09 | OMOP exercise vocabulary | 29-concept controlled vocabulary | Assessment-supplied; redistribution status unverified | `data/terminology/omop_exercise_vocabulary.json` | Implemented; release audit required |
+| D09 | OMOP exercise vocabulary | 29-concept controlled vocabulary | Externally supplied; redistribution status unverified | `data/terminology/omop_exercise_vocabulary.json` | Implemented; release audit required |
 
 ---
 
@@ -400,7 +400,7 @@ Gold-supported means that the mapped record matches a gold entity’s document-l
 - **P09:** EXP-004 was a PubMedBERT tiny-overfit preflight, not a dictionary evaluation.
 - **P10:** EXP-013 selected its threshold on the BC5CDR test set and is therefore exploratory.
 - **P11:** EXP-014A selected threshold 0.95 on the development set and evaluated the frozen configuration once on the test set.
-- **P12:** Redistribution permissions for the assessment-supplied OMOP exercise vocabulary and BC5CDR-derived dictionaries require confirmation before public portfolio release.
+- **P12:** Redistribution permissions for the externally supplied OMOP exercise vocabulary and BC5CDR-derived dictionaries require confirmation before public portfolio release.
 
 ---
 
@@ -426,4 +426,4 @@ Gold-supported means that the mapped record matches a gold entity’s document-l
 | OMOP CDM validation | ❌ Not performed | Routing is domain-safe but does not establish OMOP CDM validity. |
 | FHIR conformance validation | ❌ Not performed | Existing FHIR-shaped output is not conformance-tested. |
 | End-to-end correctness evaluation | ❌ Not performed | No validated gold-to-correct-standardized-concept metric exists. |
-| Public-release licensing audit | ❌ Not performed | Assessment vocabulary and derived dictionaries require redistribution review. |
+| Public-release licensing audit | ❌ Not performed | Externally supplied vocabulary and derived dictionaries require redistribution review. |

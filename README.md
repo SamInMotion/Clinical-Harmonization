@@ -481,9 +481,9 @@ The primary corpus is BC5CDR, the BioCreative V Chemical Disease Relation corpus
 
 The project uses a controlled vocabulary for the active harmonization experiments. Additional terminology resources may be considered in future work, but their presence in the repository or local environment does not imply that they are used by the active pipeline.
 
-Before distributing the repository, verify the source, version, license, and redistribution permissions of every dataset and terminology resource included in the public release. In particular, ensure that any vocabulary supplied as part of an interview or assessment exercise is not redistributed without permission.
+Before distributing the repository, verify the source, version, license, and redistribution permissions of every dataset and terminology resource included in the public release. In particular, ensure that any vocabulary supplied by a third party is not redistributed without permission.
 
-The 29-concept assessment vocabulary (`data/terminology/omop_exercise_vocabulary.json`) is not in this repository. `data/terminology/synthetic_omop_exercise_vocabulary.json` has the same schema and the same domain composition (17 Drug, 11 Condition, 1 Observation) but synthetic concept names, so it exercises the code and cannot reproduce the reported mapping results. `run_harmonization.py` requires exactly 29 concepts, each with `concept_id`, `concept_name`, `domain_id` and `vocabulary_id`. The 29 concept names the mapping evaluation expects are listed in `src/evaluation/evaluate_mapping_quality.py`.
+The externally supplied 29-concept vocabulary (`data/terminology/omop_exercise_vocabulary.json`) is not in this repository. `data/terminology/synthetic_omop_exercise_vocabulary.json` has the same schema and the same domain composition (17 Drug, 11 Condition, 1 Observation) but synthetic concept names, so it exercises the code and cannot reproduce the reported mapping results. `run_harmonization.py` requires exactly 29 concepts, each with `concept_id`, `concept_name`, `domain_id` and `vocabulary_id`. The 29 concept names the mapping evaluation expects are listed in `src/evaluation/evaluate_mapping_quality.py`.
 
 ### BC5CDR citation
 
@@ -503,13 +503,13 @@ BibTeX:
 ```
 ### Reproduce the core results
 
-After placing the required BC5CDR files, trained PubMedBERT checkpoint, and local assessment vocabulary in their documented locations, run:
+After placing the required BC5CDR files, trained PubMedBERT checkpoint, and the externally supplied vocabulary in their documented locations, run:
 
 ```bash
 ./scripts/reproduce_core_results.sh
 ```
 
-The script checks for the required local inputs, runs the main pipeline and evaluation experiments, and regenerates the principal result and dashboard artifacts. It does not download or redistribute the BC5CDR corpus, trained model checkpoint, or assessment-supplied vocabulary.
+The script checks for the required local inputs, runs the main pipeline and evaluation experiments, and regenerates the principal result and dashboard artifacts. It does not download or redistribute the BC5CDR corpus, trained model checkpoint, or externally supplied vocabulary.
 
 ## Scope and Limitations
 
@@ -555,7 +555,7 @@ Historical corrections and superseded results are documented in the project reco
 
 The code in this repository is released under the MIT License (see `LICENSE`).
 
-The MIT License covers the code only. BC5CDR and the BC5CDR-derived dictionaries in `data/terminology/` are governed by the terms of the corpus and are not relicensed here; see `data/README.md` and `MANIFEST.md` (P12). The assessment-supplied OMOP exercise vocabulary is not distributed. A code license does not override the terms governing third-party data or terminology.
+The MIT License covers the code only. BC5CDR and the BC5CDR-derived dictionaries in `data/terminology/` are governed by the terms of the corpus and are not relicensed here; see `data/README.md` and `MANIFEST.md` (P12). The externally supplied OMOP exercise vocabulary is not distributed. A code license does not override the terms governing third-party data or terminology.
 
 ## Contact
 
