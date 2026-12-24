@@ -118,6 +118,18 @@ Tests: `tests/golden/` holds four modules (`test_bioc_locations.py`, `test_gold_
 
 ---
 
+## Build and Continuous Integration
+
+| ID | Path | Purpose | Status |
+|----|------|---------|--------|
+| B01 | `LICENSE` | MIT License for the code only; data and terminology resources are governed by their own terms (see P12) | Added 2026-12-24 |
+| B02 | `requirements.txt` | Runtime dependencies (torch, transformers, numpy, seqeval) pinned to the tested versions | Verified in a fresh virtual environment 2026-12-23 |
+| B03 | `requirements-dev.txt` | Runtime dependencies plus pytest | 11 tests pass in a fresh virtual environment; first continuous-integration run passed 2026-12-24 |
+| B04 | `requirements-optional.txt` | spaCy for the scispaCy baseline | Not verified; spaCy is not installed in the tested environment |
+| B05 | `constraints.txt` | Versions resolved from `requirements-dev.txt` for continuous integration | Resolved 2026-12-24 on Windows with Python 3.14.4; used by the workflow |
+| B06 | `.gitattributes` | Keeps shell scripts on LF line endings | Added 2026-12-24 |
+| B07 | `.github/workflows/ci.yml` | Runs the golden tests and the three audit scripts on every push to `master` and on pull requests | First run passed 2026-12-24 |
+
 ## Experiments
 
 | ID | Experiment | Research question | Status |
@@ -401,6 +413,7 @@ Gold-supported means that the mapped record matches a gold entity’s document-l
 - **P10:** EXP-013 selected its threshold on the BC5CDR test set and is therefore exploratory.
 - **P11:** EXP-014A selected threshold 0.95 on the development set and evaluated the frozen configuration once on the test set.
 - **P12:** Redistribution permissions for the externally supplied OMOP exercise vocabulary and BC5CDR-derived dictionaries require confirmation before public portfolio release.
+- **P13:** In the BC5CDR training set, one annotation (passage 15863244) has a source offset two characters early, so its slice differs from its annotation text. All other single-location annotations in the three splits reproduce their text exactly, and every location of the multi-location annotations is contained in its annotation text.
 
 ---
 
@@ -421,9 +434,10 @@ Gold-supported means that the mapped record matches a gold entity’s document-l
 | Hybrid extraction | ✅ Complete | EXP-012 complete; EXP-013 exploratory; EXP-014A authoritative frozen evaluation; EXP-014B to EXP-014D complete. |
 | Hybrid promotion decision | ❌ Not made | EXP-014B and EXP-014D completed. Production promotion needs evidence on downstream mapping, routing and review workload. |
 | Dashboard | ✅ Implemented | `src/pipeline/build_dashboard.py`; generated HTML remains uncommitted. |
-| Golden tests | ⚠️ Limited | Focused Gate C regression tests exist; comprehensive end-to-end coverage remains limited. |
+| Golden tests | ⚠️ Limited | 11 golden tests pass in a fresh virtual environment and in continuous integration; comprehensive end-to-end coverage remains limited. |
+| Continuous integration | ✅ Implemented | `.github/workflows/ci.yml` runs the golden tests and the three audit scripts; first run passed on 2026-12-24. |
 | Architecture decision records | ⚠️ Partial | Gate C/D decisions are recorded in the state register; standalone ADRs remain incomplete. |
 | OMOP CDM validation | ❌ Not performed | Routing is domain-safe but does not establish OMOP CDM validity. |
 | FHIR conformance validation | ❌ Not performed | Existing FHIR-shaped output is not conformance-tested. |
 | End-to-end correctness evaluation | ❌ Not performed | No validated gold-to-correct-standardized-concept metric exists. |
-| Public-release licensing audit | ❌ Not performed | Externally supplied vocabulary and derived dictionaries require redistribution review. |
+| Public-release licensing audit | ⚠️ Partial | Code licensed under MIT (`LICENSE`). Redistribution terms of the BC5CDR-derived dictionaries and the externally supplied vocabulary remain unconfirmed (P12). |
