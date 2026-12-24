@@ -412,8 +412,9 @@ Gold-supported means that the mapped record matches a gold entity’s document-l
 - **P09:** EXP-004 was a PubMedBERT tiny-overfit preflight, not a dictionary evaluation.
 - **P10:** EXP-013 selected its threshold on the BC5CDR test set and is therefore exploratory.
 - **P11:** EXP-014A selected threshold 0.95 on the development set and evaluated the frozen configuration once on the test set.
-- **P12:** Redistribution permissions for the externally supplied OMOP exercise vocabulary and BC5CDR-derived dictionaries require confirmation before public portfolio release.
+- **P12:** The BC5CDR corpus README carries a public domain notice that places no restriction on use or reproduction and asks that the authors be cited, so the BC5CDR-derived dictionaries are redistributed with that citation. The externally supplied OMOP exercise vocabulary is not distributed in the current tree.
 - **P13:** In the BC5CDR training set, one annotation (passage 15863244) has a source offset two characters early, so its slice differs from its annotation text. All other single-location annotations in the three splits reproduce their text exactly, and every location of the multi-location annotations is contained in its annotation text.
+- **P14:** In EXP-010, `mapping_method` holds one value for all 651 mapped records. By mention text, 111 of them are variant matches, which the output does not distinguish from exact-form matches.
 
 ---
 
@@ -440,4 +441,4 @@ Gold-supported means that the mapped record matches a gold entity’s document-l
 | OMOP CDM validation | ❌ Not performed | Routing is domain-safe but does not establish OMOP CDM validity. |
 | FHIR conformance validation | ❌ Not performed | Existing FHIR-shaped output is not conformance-tested. |
 | End-to-end correctness evaluation | ❌ Not performed | No validated gold-to-correct-standardized-concept metric exists. |
-| Public-release licensing audit | ⚠️ Partial | Code licensed under MIT (`LICENSE`). Redistribution terms of the BC5CDR-derived dictionaries and the externally supplied vocabulary remain unconfirmed (P12). |
+| Public-release licensing audit | ⚠️ Partial | Code licensed under MIT (`LICENSE`). The BC5CDR corpus README carries a public domain notice. The externally supplied vocabulary is not distributed in the current tree. The mock terminology in the historical linking chain has no recorded source release. |

@@ -33,7 +33,7 @@ data/
 ## BC5CDR Corpus
 
 **Source:** Hugging Face (`bigbio/bc5cdr`)  
-**License:** Not restated here. The BigBio mirror lists Public Domain Mark 1.0. Confirm the terms with the BioCreative distributors before redistributing BC5CDR-derived files (see `MANIFEST.md`, P12).  
+**License:** Public domain. The corpus README (`CDR_Data/README.txt`) carries a public domain notice stating that the National Library of Medicine and the U.S. Government have not placed any restriction on its use or reproduction, and asks that the authors be cited. The BigBio mirror also lists Public Domain Mark 1.0.  
 **Citation:** Li et al. (2016), DOI: 10.1093/database/baw068
 
 ### Format
