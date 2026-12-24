@@ -388,7 +388,7 @@ Install the dependencies:
 python -m pip install -r requirements.txt
 ```
 
-The runtime requirements pin the versions of the recorded environment (Python 3.14.4). To run the tests, install `requirements-dev.txt` instead and run `python -m pytest -q`. The spaCy baseline in `src/ner/scispacy_ner.py` needs `requirements-optional.txt` and has not been verified.
+The runtime requirements pin the versions of the recorded environment (Python 3.14.4). To run the tests, install `requirements-dev.txt` instead and run `python -m pytest -q`. To reproduce the versions resolved for continuous integration, add `-c constraints.txt` to the install command. The workflow in `.github/workflows/ci.yml` runs the golden tests and the three audit scripts on every push to `master` and on pull requests. The spaCy baseline in `src/ner/scispacy_ner.py` needs `requirements-optional.txt` and has not been verified.
 
 If activation has not been verified, invoke the project interpreter explicitly.
 
